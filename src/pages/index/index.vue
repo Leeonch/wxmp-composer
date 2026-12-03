@@ -27,7 +27,6 @@ function handleComposerResizeStart(expanded: boolean) {
         <scroll-view
           id="message-list"
           scroll-y
-          scroll-with-animation
           class="h-full bg-yellow"
           :scroll-top="listScrollTop"
           @scroll="handleListScroll"
