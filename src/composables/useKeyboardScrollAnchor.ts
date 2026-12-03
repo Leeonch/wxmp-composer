@@ -11,6 +11,7 @@ export function useKeyboardScrollAnchor(
   let currentScrollTop = 0
   let contentHeight = 0
   let viewportHeight = 0
+  let keepBottomDuringResize: boolean | undefined
 
   function handleListScroll({ detail }: { detail: { scrollTop: number, scrollHeight: number } }) {
     currentScrollTop = detail.scrollTop
@@ -34,11 +35,23 @@ export function useKeyboardScrollAnchor(
     })
   }
 
+  function isNearBottom() {
+    return viewportHeight > 0 && contentHeight - currentScrollTop - viewportHeight <= 16
+  }
+
+  function beginResize() {
+    keepBottomDuringResize ??= isNearBottom()
+  }
+
+  function endResize() {
+    measureList(keepBottomDuringResize ?? isNearBottom())
+    keepBottomDuringResize = undefined
+  }
+
   onReady(() => measureList())
   watch(keyboardHeight, () => {
-    const wasNearBottom = viewportHeight > 0 && contentHeight - currentScrollTop - viewportHeight <= 16
-    measureList(wasNearBottom)
+    measureList(keepBottomDuringResize ?? isNearBottom())
   }, { flush: 'post' })
 
-  return { listScrollTop, handleListScroll }
+  return { listScrollTop, handleListScroll, beginResize, endResize }
 }

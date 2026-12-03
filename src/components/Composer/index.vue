@@ -1,24 +1,35 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
+import { nextTick, onUnmounted, ref } from 'vue'
 
+const emit = defineEmits<{ resizeStart: [], resizeEnd: [] }>()
 const transitionDuration = 160
 const message = ref('')
 const inputExpanded = ref(false)
 const inputFocused = ref(false)
+let resizeTimer: ReturnType<typeof setTimeout> | undefined
+
+function setInputExpanded(expanded: boolean) {
+  clearTimeout(resizeTimer)
+  emit('resizeStart')
+  inputExpanded.value = expanded
+  resizeTimer = setTimeout(() => emit('resizeEnd'), transitionDuration)
+}
 
 async function focusInput() {
   if (inputExpanded.value)
     return
 
-  inputExpanded.value = true
+  setInputExpanded(true)
   await nextTick()
   inputFocused.value = true
 }
 
 function handleBlur() {
   inputFocused.value = false
-  inputExpanded.value = false
+  setInputExpanded(false)
 }
+
+onUnmounted(() => clearTimeout(resizeTimer))
 </script>
 
 <template>

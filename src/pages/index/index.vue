@@ -5,7 +5,7 @@ import { useKeyboardHeight, useKeyboardScrollAnchor } from '@/composables'
 
 const keyboardHeight = useKeyboardHeight()
 const list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-const { listScrollTop, handleListScroll } = useKeyboardScrollAnchor(
+const { listScrollTop, handleListScroll, beginResize, endResize } = useKeyboardScrollAnchor(
   keyboardHeight,
   '#message-list',
   '#message-list-content',
@@ -32,7 +32,7 @@ const { listScrollTop, handleListScroll } = useKeyboardScrollAnchor(
           </view>
         </scroll-view>
       </div>
-      <Composer />
+      <Composer @resize-start="beginResize" @resize-end="endResize" />
       <!-- bottom -->
       <view
         class="shrink-0"
