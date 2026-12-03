@@ -1,43 +1,7 @@
 {
   "pages": [
     {
-      "path": "pages/home/home"
-    },
-    {
-      "path": "pages/home/uview-intro"
-    },
-    {
-      "path": "pages/home/http-demo"
-    },
-    {
-      "path": "pages/home/pinia-demo"
-    },
-    {
-      "path": "pages/home/components-demo"
-    },
-    {
-      "path": "pages/home/create-demo"
-    },
-    {
-      "path": "pages/about/about"
-    },
-    {
-      "path": "pages/about/about-me"
-    },
-    {
-      "path": "pages/about/contributors"
-    },
-    {
-      "path": "pages/about/faq"
-    },
-    {
-      "path": "pages/about/guide"
-    },
-    {
-      "path": "pages/about/license"
-    },
-    {
-      "path": "pages/about/settings"
+      "path": "pages/index/index"
     }
   ],
   "globalStyle": {
@@ -47,22 +11,7 @@
     "backgroundTextStyle": "@bgTxtStyle",
     "navigationBarBackgroundColor": "#000000",
     "navigationBarTextStyle": "@navTxtStyle",
-    "navigationBarTitleText": "uView Pro Starter",
-    "navigationStyle": "custom"
-  },
-  "tabBar": {
-    "color": "@tabFontColor",
-    "selectedColor": "@tabSelectedColor",
-    "backgroundColor": "@tabBgColor",
-    "borderStyle": "@tabBorderStyle",
-    "list": [
-      {
-        "pagePath": "pages/home/home"
-      },
-      {
-        "pagePath": "pages/about/about"
-      }
-    ]
+    "navigationBarTitleText": "uView Pro Starter"
   },
   "easycom": {
     "autoscan": true
