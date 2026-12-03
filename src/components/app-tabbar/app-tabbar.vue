@@ -9,9 +9,7 @@ import { useTabbarStore } from '@/stores'
 defineOptions({
   options: {
     addGlobalClass: true,
-    // #ifndef MP-TOUTIAO
     virtualHost: true,
-    // #endif
     styleIsolation: 'shared',
   },
 })

@@ -1,6 +1,6 @@
 # 使用 pnpm 管理依赖
 
-本项目为 pnpm 依赖管理。
+本项目使用 pnpm 管理依赖，构建目标为微信小程序。
 
 ## 常用命令
 
@@ -11,28 +11,18 @@
 - 启动开发：
 
     ```bash
-    # 运行h5
-    pnpm dev:h5
-
-    # 运行微信小程序
-    pnpm dev:mp-weixin
-
-    # 运行安卓APP
-    pnpm dev:app-android
+    pnpm dev
     ```
+
+  在微信开发者工具中导入 `dist/dev/mp-weixin`。也可使用 `pnpm dev:mp-weixin`。
 
 - 构建生产包：
 
     ```bash
-    # 运行h5
-    pnpm build:h5
-
-    # 运行微信小程序
-    pnpm build:mp-weixin
-
-    # 运行安卓APP
-    pnpm build:app-android
+    pnpm build
     ```
+
+  产物位于 `dist/build/mp-weixin`。也可使用 `pnpm build:mp-weixin`。
 
 - 添加依赖：
     ```bash

@@ -15,9 +15,7 @@
     "types": [
       "vite/client",
       "@dcloudio/types",
-      "@mini-types/alipay",
       "miniprogram-api-typings",
-      "z-paging/types",
       "uview-pro/types",
       "@uni-helper/uni-types"
     ],

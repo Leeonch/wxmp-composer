@@ -39,13 +39,11 @@ const background = reactive({
 
 <template>
   <view class="app-page" :class="{ 'has-tabbar': showTabbar }" :style="$u.toStyle(customStyle)">
-    <!-- #ifndef MP-ALIPAY -->
     <u-navbar
       v-if="!hideNav" :is-back="showNavBack && !showTabbar" :title="navTitle" :background="background" :is-fixed="true"
       :immersive="false" back-icon-name="arrow-leftward" title-width="350" title-color="#ffffff"
       back-icon-color="#ffffff"
     />
-    <!-- #endif -->
     <u-transition name="slide-left" :appear="true">
       <slot />
     </u-transition>

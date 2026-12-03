@@ -78,14 +78,16 @@
     </tr>
 </table>
 
-运行示例工程，请[下载源码](https://github.com/anyup/uview-pro)后，在项目根目录执行以下命令：
+## 本地开发
+
+本 Starter 仅构建微信小程序。在项目根目录安装依赖并启动开发构建。
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-更多运行和构建命令参考：[pnpm 运行指南](README-pnpm.md)
+在微信开发者工具中导入 `dist/dev/mp-weixin`。`pnpm build` 将生产包输出到 `dist/build/mp-weixin`。更多命令见 [pnpm 运行指南](README-pnpm.md)。
 
 ## 链接
 

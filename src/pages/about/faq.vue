@@ -46,17 +46,12 @@ const faqList = ref([
 
 // 复制链接
 function copyLink(url: string) {
-  // #ifdef H5
-  window.open(url)
-  // #endif
-  // #ifndef H5
   uni.setClipboardData({
     data: url,
     success: () => {
       showToast(t('common.copySuccess'))
     },
   })
-  // #endif
 }
 
 // 图片预览
@@ -75,14 +70,9 @@ function preview(url: string) {
 // 获取图片地址
 function getImageUrl(name: string, force: boolean = false) {
   let url = `https://ik.imagekit.io/anyup/images/social/${name}.png`
-  // #ifdef APP-HARMONY
-  url = `/static/app/${name}.png`
-  // #endif
-  // #ifndef APP-HARMONY
   if (force) {
     url = `${url}?updatedAt=${new Date().getTime()}`
   }
-  // #endif
   return url
 }
 

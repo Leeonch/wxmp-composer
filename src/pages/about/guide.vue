@@ -95,17 +95,12 @@ function handleResourceClick(item: any) {
 
 // 复制链接
 function copyLink(url: string) {
-  // #ifdef H5
-  window.open(url)
-  // #endif
-  // #ifndef H5
   uni.setClipboardData({
     data: url,
     success: () => {
       showToast(t('common.copySuccess'))
     },
   })
-  // #endif
 }
 
 // 显示 Toast

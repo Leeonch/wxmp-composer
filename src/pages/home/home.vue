@@ -94,19 +94,14 @@ function navigateToFeature(url: string, _title: string) {
   })
 }
 
-// 跳转到页面
+// 复制链接到剪贴板
 function goToUrl(url: string) {
-  // #ifdef H5
-  window.open(url, '_blank')
-  // #endif
-  // #ifndef H5
   uni.setClipboardData({
     data: url,
     success: () => {
       $u.toast(t('common.copySuccess'))
     },
   })
-  // #endif
 }
 </script>
 

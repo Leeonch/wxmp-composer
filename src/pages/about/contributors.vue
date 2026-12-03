@@ -75,9 +75,6 @@ const contributeWays = ref([
 function getAvatarUrl(github: string) {
   if (!github)
     return ''
-    // #ifdef APP
-  return `/static/app/github/${github}.jpg`
-  // #endif
   return `https://github.com/${github}.png`
 }
 </script>

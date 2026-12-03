@@ -78,14 +78,16 @@ You can scan the following QR codes with **WeChat** or **mobile browser** to vie
     </tr>
 </table>
 
-To run the sample project, please [download the source code](https://github.com/anyup/uview-pro) and execute the following commands in the project root directory:
+## Local development
+
+This Starter builds for WeChat Mini Programs only. Install dependencies and start the development build from the project root.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-For more running and building commands, please refer to the [pnpm Running Guide](README-pnpm.md)
+Import `dist/dev/mp-weixin` in WeChat DevTools. Run `pnpm build` to produce a release build in `dist/build/mp-weixin`. See the [pnpm running guide](README-pnpm.md) for more commands.
 
 ## Links
 

@@ -50,8 +50,8 @@ const installSteps = [
   {
     step: '4',
     title: '启动开发',
-    command: 'pnpm run dev:h5',
-    desc: '启动开发服务器开始开发',
+    command: 'pnpm run dev:mp-weixin',
+    desc: '启动微信小程序开发构建',
   },
 ]
 
@@ -82,23 +82,11 @@ const platforms = [
 // 开发命令
 const commands = [
   {
-    command: 'npm run dev:h5',
-    desc: '启动H5开发服务器',
-  },
-  {
-    command: 'npm run dev:mp-weixin',
+    command: 'pnpm run dev:mp-weixin',
     desc: '启动微信小程序开发',
   },
   {
-    command: 'npm run dev:mp-alipay',
-    desc: '启动支付宝小程序开发',
-  },
-  {
-    command: 'npm run build:h5',
-    desc: '构建H5生产版本',
-  },
-  {
-    command: 'npm run build:mp-weixin',
+    command: 'pnpm run build:mp-weixin',
     desc: '构建微信小程序',
   },
 ]
