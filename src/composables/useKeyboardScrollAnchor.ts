@@ -3,7 +3,7 @@ import { onReady } from '@dcloudio/uni-app'
 import { ref, watch } from 'vue'
 
 export function useKeyboardScrollAnchor(
-  keyboardHeight: Ref<number>,
+  bottomInset: Ref<number>,
   viewportSelector: string,
   contentSelector: string,
 ) {
@@ -12,6 +12,7 @@ export function useKeyboardScrollAnchor(
   let contentHeight = 0
   let viewportHeight = 0
   let keepBottomDuringResize: boolean | undefined
+  let measuredInset = bottomInset.value
 
   function handleListScroll({ detail }: { detail: { scrollTop: number, scrollHeight: number } }) {
     currentScrollTop = detail.scrollTop
@@ -19,6 +20,7 @@ export function useKeyboardScrollAnchor(
   }
 
   function measureList(keepBottom = false) {
+    measuredInset = bottomInset.value
     const query = uni.createSelectorQuery()
     query.select(viewportSelector).boundingClientRect()
     query.select(contentSelector).boundingClientRect()
@@ -44,13 +46,17 @@ export function useKeyboardScrollAnchor(
   }
 
   function endResize() {
-    measureList(keepBottomDuringResize ?? isNearBottom())
+    if (keepBottomDuringResize === undefined)
+      return
+
+    measureList(keepBottomDuringResize)
     keepBottomDuringResize = undefined
   }
 
   onReady(() => measureList())
-  watch(keyboardHeight, () => {
-    measureList(keepBottomDuringResize ?? isNearBottom())
+  watch(bottomInset, (inset) => {
+    if (keepBottomDuringResize === undefined && inset !== measuredInset)
+      measureList(isNearBottom())
   }, { flush: 'post' })
 
   return { listScrollTop, handleListScroll, beginResize, endResize }
