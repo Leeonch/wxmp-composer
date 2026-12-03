@@ -34,7 +34,7 @@ const background = reactive({
 </script>
 
 <template>
-  <view class="app-page" :style="$u.toStyle(customStyle)">
+  <view class="page-view" :style="$u.toStyle(customStyle)">
     <u-navbar
       v-if="!hideNav" :is-back="showNavBack" :title="navTitle" :background="background" :is-fixed="true"
       :immersive="false" back-icon-name="arrow-leftward" title-width="350" title-color="#ffffff"
@@ -47,7 +47,7 @@ const background = reactive({
 </template>
 
 <style lang="scss" scoped>
-.app-page {
+.page-view {
     width: 100%;
     min-height: 100vh;
     // padding-bottom: 30rpx;
