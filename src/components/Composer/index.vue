@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onUnmounted, ref } from 'vue'
 
-const emit = defineEmits<{ resizeStart: [], resizeEnd: [] }>()
+const emit = defineEmits<{ resizeStart: [expanded: boolean], resizeEnd: [] }>()
 const transitionDuration = 160
 const message = ref('')
 const inputExpanded = ref(false)
@@ -10,7 +10,7 @@ let resizeTimer: ReturnType<typeof setTimeout> | undefined
 
 function setInputExpanded(expanded: boolean) {
   clearTimeout(resizeTimer)
-  emit('resizeStart')
+  emit('resizeStart', expanded)
   inputExpanded.value = expanded
   resizeTimer = setTimeout(() => emit('resizeEnd'), transitionDuration)
 }

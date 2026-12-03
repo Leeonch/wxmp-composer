@@ -1,15 +1,22 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import Composer from '@/components/Composer/index.vue'
 import PageView from '@/components/PageView/PageView.vue'
 import { useKeyboardHeight, useKeyboardScrollAnchor } from '@/composables'
 
-const keyboardHeight = useKeyboardHeight()
+const inputExpanded = ref(false)
+const keyboardHeight = useKeyboardHeight(inputExpanded)
 const list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 const { listScrollTop, handleListScroll, beginResize, endResize } = useKeyboardScrollAnchor(
   keyboardHeight,
   '#message-list',
   '#message-list-content',
 )
+
+function handleComposerResizeStart(expanded: boolean) {
+  beginResize()
+  inputExpanded.value = expanded
+}
 </script>
 
 <template>
@@ -32,7 +39,7 @@ const { listScrollTop, handleListScroll, beginResize, endResize } = useKeyboardS
           </view>
         </scroll-view>
       </div>
-      <Composer @resize-start="beginResize" @resize-end="endResize" />
+      <Composer @resize-start="handleComposerResizeStart" @resize-end="endResize" />
       <!-- bottom -->
       <view
         class="shrink-0"
