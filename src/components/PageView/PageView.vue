@@ -40,17 +40,18 @@ const background = reactive({
       :immersive="false" back-icon-name="arrow-leftward" title-width="350" title-color="#ffffff"
       back-icon-color="#ffffff"
     />
-    <u-transition name="slide-left" :appear="true">
+    <div class="flex-1 overflow-hidden">
       <slot />
-    </u-transition>
+    </div>
   </view>
 </template>
 
 <style lang="scss" scoped>
 .page-view {
     width: 100%;
-    min-height: 100vh;
-    // padding-bottom: 30rpx;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
     background-color: $u-bg-white;
     -webkit-font-smoothing: antialiased;
