@@ -1,50 +1,63 @@
 <script setup lang="ts">
-import { nextTick, onUnmounted, ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
-const emit = defineEmits<{ resizeStart: [expanded: boolean], resizeEnd: [] }>()
-const transitionDuration = 160
+const emit = defineEmits<{
+  resizeStart: [heightRpx: number]
+  resizeEnd: []
+  focusChange: [focused: boolean]
+}>()
+const expandedHeightRpx = 72
 const message = ref('')
 const inputExpanded = ref(false)
 const inputFocused = ref(false)
-let resizeTimer: ReturnType<typeof setTimeout> | undefined
 
 function setInputExpanded(expanded: boolean) {
-  clearTimeout(resizeTimer)
-  emit('resizeStart', expanded)
+  if (inputExpanded.value === expanded)
+    return
+
+  emit('resizeStart', expanded ? expandedHeightRpx : 0)
   inputExpanded.value = expanded
-  resizeTimer = setTimeout(() => emit('resizeEnd'), transitionDuration)
 }
 
 async function focusInput() {
-  if (inputExpanded.value)
+  if (inputFocused.value)
     return
 
   setInputExpanded(true)
+  emit('focusChange', true)
   await nextTick()
   inputFocused.value = true
 }
 
-function handleBlur() {
-  inputFocused.value = false
-  setInputExpanded(false)
+function handleFocus() {
+  inputFocused.value = true
+  emit('focusChange', true)
 }
 
-onUnmounted(() => clearTimeout(resizeTimer))
+function handleBlur() {
+  inputFocused.value = false
+  if (!message.value)
+    setInputExpanded(false)
+  emit('focusChange', false)
+}
 </script>
 
 <template>
   <view class="shrink-0 rd-10px bg-transparent">
     <view
-      class="overflow-hidden"
-      :style="{ height: inputExpanded ? '72rpx' : '0', transition: `height ${transitionDuration}ms ease` }"
+      class="overflow-hidden transition-height"
+      :style="{ height: inputExpanded ? `${expandedHeightRpx}rpx` : '0' }"
+      @transitionend="emit('resizeEnd')"
     >
       <input
         v-model="message"
         type="text"
-        class="h-72rpx bg-white"
+        class="bg-white"
+        :style="{ height: `${expandedHeightRpx}rpx` }"
         placeholder="请输入"
         :focus="inputFocused"
         :adjust-position="false"
+        @focus="handleFocus"
         @blur="handleBlur"
       >
     </view>
@@ -53,3 +66,9 @@ onUnmounted(() => clearTimeout(resizeTimer))
     </view>
   </view>
 </template>
+
+<style scoped>
+.transition-height {
+  transition: height 160ms ease;
+}
+</style>
