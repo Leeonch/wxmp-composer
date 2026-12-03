@@ -14,10 +14,17 @@ const { listScrollTop, handleListScroll } = useKeyboardScrollAnchor(
 
 <template>
   <PageView nav-title="uView Pro Starter" :show-nav-back="false">
-    <view class="h-full flex flex-col bg-yellow px-10px overflow-auto">
+    <view class="h-full flex flex-col bg-yellow px-10px overflow-hidden">
       <!-- list -->
-      <div class="min-h-0 flex-1 overflow-hidden">
-        <scroll-view id="message-list" scroll-y class="h-full bg-yellow" :scroll-top="listScrollTop" @scroll="handleListScroll">
+      <div class="h-0 min-h-0 flex-1 overflow-hidden">
+        <scroll-view
+          id="message-list"
+          scroll-y
+          scroll-with-animation
+          class="h-full bg-yellow"
+          :scroll-top="listScrollTop"
+          @scroll="handleListScroll"
+        >
           <view id="message-list-content" class="flow-root">
             <view v-for="i in list" :key="i" class="bg-green h-100px mb-10px">
               {{ i }}

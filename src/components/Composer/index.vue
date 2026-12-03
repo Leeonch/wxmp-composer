@@ -1,35 +1,44 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 
+const transitionDuration = 160
 const message = ref('')
-const showInput = ref(false)
+const inputExpanded = ref(false)
 const inputFocused = ref(false)
 
 async function focusInput() {
-  showInput.value = true
+  if (inputExpanded.value)
+    return
+
+  inputExpanded.value = true
   await nextTick()
   inputFocused.value = true
 }
 
-function blurInput() {
+function handleBlur() {
   inputFocused.value = false
-  showInput.value = false
+  inputExpanded.value = false
 }
 </script>
 
 <template>
-  <view class="rd-10px bg-white">
-    <input
-      v-show="showInput"
-      v-model="message"
-      type="text"
-      placeholder="请输入"
-      :focus="inputFocused"
-      :adjust-position="false"
-      @blur="blurInput"
+  <view class="shrink-0 rd-10px bg-transparent">
+    <view
+      class="overflow-hidden"
+      :style="{ height: inputExpanded ? '72rpx' : '0', transition: `height ${transitionDuration}ms ease` }"
     >
-    <view @tap="focusInput">
-      {{ '请输入' }}
+      <input
+        v-model="message"
+        type="text"
+        class="h-72rpx bg-white"
+        placeholder="请输入"
+        :focus="inputFocused"
+        :adjust-position="false"
+        @blur="handleBlur"
+      >
+    </view>
+    <view class="bg-white" @tap="focusInput">
+      请输入
     </view>
   </view>
 </template>
