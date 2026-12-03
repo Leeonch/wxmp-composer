@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import Composer from '@/components/Composer/index.vue'
 import PageView from '@/components/PageView/PageView.vue'
-import { useKeyboardHeight } from '@/composables'
+import { useKeyboardHeight, useKeyboardScrollAnchor } from '@/composables'
 
 const keyboardHeight = useKeyboardHeight()
 const list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+const { listScrollTop, handleListScroll } = useKeyboardScrollAnchor(
+  keyboardHeight,
+  '#message-list',
+  '#message-list-content',
+)
 </script>
 
 <template>
@@ -12,10 +17,12 @@ const list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
     <view class="h-full flex flex-col bg-yellow px-10px overflow-auto">
       <!-- list -->
       <div class="min-h-0 flex-1 overflow-hidden">
-        <scroll-view scroll-y class="h-full bg-yellow">
-          <div v-for="i in list" :key="i" class="bg-green h-100px mb-10px">
-            {{ i }}
-          </div>
+        <scroll-view id="message-list" scroll-y class="h-full bg-yellow" :scroll-top="listScrollTop" @scroll="handleListScroll">
+          <view id="message-list-content" class="flow-root">
+            <view v-for="i in list" :key="i" class="bg-green h-100px mb-10px">
+              {{ i }}
+            </view>
+          </view>
         </scroll-view>
       </div>
       <Composer />
