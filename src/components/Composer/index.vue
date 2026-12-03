@@ -4,7 +4,7 @@
 
 <template>
   <div class="rd-10px bg-white">
-    <input type="text" class="h-100px">
+    <input type="text" class="h-100px" :adjust-position="false">
   </div>
 </template>
 
